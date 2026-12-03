@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<title>DevOps Pipeline hoàn chỉnh - Bài 1 → 9</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:#f4f6fb;color:#1f2937;padding:28px;width:1400px}
+h1{font-size:26px;text-align:center;color:#1e3a8a}
+.sub{text-align:center;color:#555;margin:6px 0 22px;font-size:14px}
+.flow{display:flex;align-items:stretch;gap:0;justify-content:center}
+.st{width:150px;background:#fff;border-radius:12px;border-top:6px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.08);padding:12px 10px}
+.st h3{font-size:15px;color:var(--c);margin-bottom:4px}
+.st .b{font-size:11px;font-weight:600;color:#fff;background:var(--c);display:inline-block;border-radius:10px;padding:1px 8px;margin-bottom:8px}
+.st ul{list-style:none;font-size:12.5px;line-height:1.55}
+.st li:before{content:"▸ ";color:var(--c)}
+.ar{display:flex;align-items:center;font-size:24px;color:#9ca3af;padding:0 4px}
+.loop{margin:14px auto 0;width:1180px;border:2px dashed #9ca3af;border-top:none;height:26px;border-radius:0 0 14px 14px;position:relative}
+.loop span{position:absolute;left:50%;transform:translateX(-50%);bottom:-11px;background:#f4f6fb;padding:0 10px;font-size:13px;color:#555}
+.row{display:flex;gap:18px;margin-top:30px}
+.box{flex:1;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.box h4{font-size:15px;margin-bottom:8px;color:#1e3a8a}
+.box p,.box li{font-size:12.5px;line-height:1.6}
+.k8s{display:flex;gap:10px;align-items:center;font-size:12.5px;flex-wrap:wrap}
+.pill{border:1px solid #c7d2fe;background:#eef2ff;border-radius:8px;padding:6px 10px}
+.foot{text-align:right;margin-top:16px;font-size:12px;color:#666}
+</style></head><body>
+<h1>DevOps Pipeline hoàn chỉnh — kết nối 9 bài học</h1>
+<p class="sub">Plan → Code → Build → Test → Release → Deploy → Operate → Monitor (vòng lặp liên tục)</p>
+
+<div class="flow">
+  <div class="st" style="--c:#6366f1"><h3>PLAN</h3><span class="b">Bài 1, 2</span><ul><li>DevOps, CALMS</li><li>GitHub Issues</li><li>Lean / Automation</li></ul></div>
+  <div class="ar">➜</div>
+  <div class="st" style="--c:#0ea5e9"><h3>CODE</h3><span class="b">Bài 5</span><ul><li>Git, GitHub</li><li>Git Flow, branch</li><li>Pull Request, Review</li></ul></div>
+  <div class="ar">➜</div>
+  <div class="st" style="--c:#10b981"><h3>BUILD (CI)</h3><span class="b">Bài 7</span><ul><li>Jenkins pipeline</li><li>Maven build</li><li>Nexus artifact</li></ul></div>
+  <div class="ar">➜</div>
+  <div class="st" style="--c:#f59e0b"><h3>TEST</h3><span class="b">Bài 6, 7</span><ul><li>Unit test, Postman</li><li>SAST: SonarQube</li><li>DAST: OWASP ZAP</li></ul></div>
+  <div class="ar">➜</div>
+  <div class="st" style="--c:#ef4444"><h3>RELEASE (CD)</h3><span class="b">Bài 8</span><ul><li>Dockerfile multi-stage</li><li>Docker Hub registry</li><li>Jenkins CD pipeline</li></ul></div>
+  <div class="ar">➜</div>
+  <div class="st" style="--c:#8b5cf6"><h3>INFRA</h3><span class="b">Bài 3, 4</span><ul><li>Terraform (IaC)</li><li>AWS EC2</li><li>Ansible config</li></ul></div>
+  <div class="ar">➜</div>
+  <div class="st" style="--c:#326ce5"><h3>DEPLOY / OPERATE</h3><span class="b">Bài 9</span><ul><li>Kubernetes, Minikube</li><li>Deployment, Service</li><li>Scale, Rolling update</li></ul></div>
+  <div class="ar">➜</div>
+  <div class="st" style="--c:#14b8a6"><h3>MONITOR</h3><span class="b">Bài 9</span><ul><li>kubectl logs / top</li><li>events, describe</li><li>Self-healing</li></ul></div>
+</div>
+<div class="loop"><span>⟲ Feedback: lỗi / số liệu giám sát quay lại PLAN</span></div>
+
+<div class="row">
+  <div class="box"><h4>Luồng thực tế trong các lab</h4>
+    <p>git push (Bài 5) → Jenkins CI: Maven build + test + SonarQube, đẩy .jar lên Nexus (Bài 7) → Jenkins CD: docker build → docker push Docker Hub → docker run (Bài 8) → kubectl apply lên Kubernetes, scale / rolling update / rollback (Bài 9).</p></div>
+  <div class="box"><h4>Ứng dụng Microservices trên K8s (Bài 9)</h4>
+    <div class="k8s"><span class="pill">Trình duyệt</span>➜<span class="pill">frontend-svc NodePort :30081</span>➜<span class="pill">student-frontend ×2 (nginx)</span>
+    <span class="pill">fetch /api/students</span>➜<span class="pill">api-svc NodePort :30000</span>➜<span class="pill">student-api ×2 (node)</span></div></div>
+</div>
+<p class="foot">Đặng Đức Mạnh — DTC235180119 — Lab 9 Ôn tập tổng hợp</p>
+</body></html>

@@ -1,0 +1,3 @@
+Ho ten: Dang Duc Manh
+MSSV: DTC235180119
+Lab 9: Kubernetes & Trien khai Microservices (Minikube) - On tap tong hop

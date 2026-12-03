@@ -1,0 +1,4 @@
+screenshots/*.html
+*.zip
+*.log
+out/
